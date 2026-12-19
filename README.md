@@ -10,3 +10,15 @@ Four projects on making LLM inference faster and leaner on CPUs and GPUs, and on
 | Off-Policy RL Post-Training | Text-to-SQL post-training on Llama-3.2-1B: batched llama.cpp sampling (2.65× rollouts/hour) and an execution-based SQL verifier feeding DPO, KTO and importance-weighted policy gradient on NF4 QLoRA; KTO raised held-out pass@1 from 13.1% to 35.0%. | [super-succotash](https://github.com/secureswim/super-succotash) |
 
 **Stack:** C++, llama.cpp, ggml, PyTorch, QLoRA, SLURM
+
+## Clone all four projects
+
+Each submodule points to a specific commit. The links above open the individual repositories, where you'll find setup instructions and results.
+
+```bash
+git clone --recurse-submodules https://github.com/secureswim/llm-systems.git
+cd llm-systems
+git submodule status
+```
+
+For an existing clone, run `git submodule update --init --recursive`. The `text-to-sql-post-training` directory tracks the `super-succotash` repository.

@@ -1,0 +1,12 @@
+[submodule "efficient-attention"]
+	path = efficient-attention
+	url = https://github.com/secureswim/efficient-attention.git
+[submodule "mamba3-cpu"]
+	path = mamba3-cpu
+	url = https://github.com/secureswim/mamba3-cpu.git
+[submodule "cpu-inference-gdn"]
+	path = cpu-inference-gdn
+	url = https://github.com/secureswim/cpu-inference-gdn.git
+[submodule "text-to-sql-post-training"]
+	path = text-to-sql-post-training
+	url = https://github.com/secureswim/super-succotash.git
