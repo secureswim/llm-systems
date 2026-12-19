@@ -1,6 +1,6 @@
 # LLM Systems: Efficient Inference & Post-Training
 
-Four projects from the Large Deep Learning Systems course at IIIT Delhi. Each project is a Git submodule pinned to a specific commit. Follow a project link to explore that version’s source code, experiments, and setup instructions.
+Four projects on LLM systems and reinforcement learning (RL) post-training. Each project is a Git submodule pinned to a specific commit. Follow a project link to explore that version’s source code, experiments, and setup instructions.
 
 | Project | Implementation and results |
 | --- | --- |
