@@ -1,19 +1,15 @@
 # LLM Systems: Efficient Inference & Post-Training
 
-Four projects on making LLM inference faster and leaner on CPUs and GPUs, and on post-training small models with verifiable rewards. Each project lives in its own repository.
+Four projects from the Large Deep Learning Systems course at IIIT Delhi. Each project is a Git submodule pinned to a specific commit. Follow a project link to explore that version’s source code, experiments, and setup instructions.
 
-| Project | What it does | Repository |
-| --- | --- | --- |
-| Structure-Aware Attention | Syntax-aware attention in a C++ llama.cpp driver: Tree-sitter ASTs drive sequence-ID masking and KV-cache subtree eviction, cutting live KV state by 45–58% with 40/40 outputs token-identical. | [efficient-attention](https://github.com/secureswim/efficient-attention) |
-| Mamba-3 Kernels | Mamba-3 SISO and rank-4 MIMO decode kernels in C++ with AVX2/FMA SIMD in a ggml graph, validated against PyTorch over 1,000 steps. | [mamba3-cpu](https://github.com/secureswim/mamba3-cpu) |
-| Gated DeltaNet Benchmark | CPU benchmark with FP64 validation and STREAM/roofline models, reaching 3.52× prefill scaling to 17.6K tok/s on 6 cores. | [cpu-inference-gdn](https://github.com/secureswim/cpu-inference-gdn) |
-| Off-Policy RL Post-Training | Text-to-SQL post-training on Llama-3.2-1B: batched llama.cpp sampling (2.65× rollouts/hour) and an execution-based SQL verifier feeding DPO, KTO and importance-weighted policy gradient on NF4 QLoRA; KTO raised held-out pass@1 from 13.1% to 35.0%. | [super-succotash](https://github.com/secureswim/super-succotash) |
-
-**Stack:** C++, llama.cpp, ggml, PyTorch, QLoRA, SLURM
+| Project | Implementation and results |
+| --- | --- |
+| [Structure-Aware Attention](https://github.com/secureswim/efficient-attention/tree/236d1fa0b930fd725aa05f84656de9aba1bd5c08) | Used sequence IDs in llama.cpp to isolate Python functions and Markdown sections. Evicting an unrelated subtree reduced its live KV state by 45–58%. All 40 output comparisons matched token for token. |
+| [Mamba-3 CPU Kernels](https://github.com/secureswim/mamba3-cpu/tree/1d2505929146fd96b882d3f974a7a561451908c0) | Implemented SISO and rank-4 MIMO decode kernels in C++ with AVX2 and FMA. Checked the ggml implementation against PyTorch over 1,000 steps. |
+| [Gated DeltaNet Benchmark](https://github.com/secureswim/cpu-inference-gdn/tree/eb1a7c83a8e7b0778a548a225ff0e734a33b1e34) | Benchmarked the CPU operator against an FP64 reference. At a 4,096-token prompt length, six workers reached 17.6K operator tokens/s during prefill, a 3.52× speedup over one worker. |
+| [Text-to-SQL Post-Training](https://github.com/secureswim/super-succotash/tree/371b5f7f822fb8f2d2f6ba338a328afe6b288c43) | Combined batched llama.cpp sampling with SQL execution feedback and QLoRA training on A100 GPUs. KTO raised held-out pass@1 from 13.1% to 35.0% on Llama 3.2 1B Instruct. |
 
 ## Clone all four projects
-
-Each submodule points to a specific commit. The links above open the individual repositories, where you'll find setup instructions and results.
 
 ```bash
 git clone --recurse-submodules https://github.com/secureswim/llm-systems.git
@@ -21,4 +17,6 @@ cd llm-systems
 git submodule status
 ```
 
-For an existing clone, run `git submodule update --init --recursive`. The `text-to-sql-post-training` directory tracks the `super-succotash` repository.
+If you already cloned this repository, run `git submodule update --init --recursive` from its root after pulling changes.
+
+The `text-to-sql-post-training` directory points to [super-succotash](https://github.com/secureswim/super-succotash). The other directories use their original repository names. Model weights and datasets are separate downloads where required.
